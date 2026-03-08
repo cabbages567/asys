@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线投稿系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            font-size: 26px;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 12px;
+        }
+        .form-group {
+            margin-bottom: 22px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-weight: 500;
+        }
+        input[type="text"],
+        textarea,
+        input[type="file"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #dcdfe6;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+        input[type="text"]:focus,
+        textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📝 在线投稿系统</h1>
+        <form action="/do_submit" method="post" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">稿件标题</label>
+                <input type="text" id="title" name="title" required placeholder="请输入稿件标题">
+            </div>
+            <div class="form-group">
+                <label for="author">作者姓名</label>
+                <input type="text" id="author" name="author" required placeholder="请输入您的姓名">
+            </div>
+            <div class="form-group">
+                <label for="contact">联系方式</label>
+                <input type="text" id="contact" name="contact" required placeholder="请输入手机号/邮箱等联系方式">
+            </div>
+            <div class="form-group">
+                <label for="content">稿件内容</label>
+                <textarea id="content" name="content" required placeholder="请输入稿件正文内容"></textarea>
+            </div>
+            <div class="form-group">
+                <label for="file">上传附件（文档/图片等）</label>
+                <input type="file" id="file" name="file">
+            </div>
+            <button type="submit">提交投稿</button>
+        </form>
+    </div>
+</body>
+</html>
